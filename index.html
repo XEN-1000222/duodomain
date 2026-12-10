@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>DuoDomain — Websites that turn visitors into customers</title>
 <meta name="description" content="DuoDomain is a two-founder web engineering, WhatsApp automation, and design studio in Mumbai building fast websites and UPI/Razorpay integrations for Indian businesses.">
+<meta name="theme-color" content="#0C0C0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DuoDomain">
+<meta property="og:title" content="DuoDomain — Websites that turn visitors into customers">
+<meta property="og:description" content="Websites, WhatsApp automation and UPI/Razorpay payments for Indian businesses. Live in 7–10 days.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- TODO: once the final domain is live, add: <link rel="canonical" href="https://YOUR-DOMAIN/">, og:url and og:image (1200x630 PNG) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C0C0E'/%3E%3Ctext x='32' y='45' font-size='36' font-family='Arial,sans-serif' font-weight='800' text-anchor='middle' fill='%2360A5FA'%3ED%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"DuoDomain",
+"description":"Web engineering, WhatsApp automation and design studio for Indian businesses",
+"areaServed":"IN","address":{"@type":"PostalAddress","addressLocality":"Mumbai","addressCountry":"IN"},
+"email":"duodomainweb@gmail.com","telephone":"+918369395590"}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap">
@@ -301,16 +315,22 @@ dialog p{margin:0;color:var(--mut);font-size:.95rem}
 
 /* ---------- SERVICES SECTION (Clean Minimal Grid + 1px Border Spotlight) ---------- */
 .s-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
+  display:block;
   margin-top:36px;
+  border-top:1px solid var(--ln);
 }
 .sv{
-  position:relative;overflow:hidden;
-  border:1px solid var(--ln);border-radius:16px;padding:24px;
-  background:var(--card);transition:border-color .2s,transform .2s;
+  position:relative;overflow:hidden;text-decoration:none;color:inherit;
+  display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:6px 24px;align-items:baseline;
+  padding:26px 8px;border-bottom:1px solid var(--ln);
+  transition:padding .25s cubic-bezier(.22,1,.36,1),background .2s;
 }
+.sv-n{font:800 1.05rem var(--d);color:var(--mut);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sv-meta{font:600 .86rem var(--b);color:var(--accent-2);text-align:right;white-space:nowrap}
+.sv-meta i{font-style:normal;color:var(--mut);font-weight:500;margin-left:6px;transition:transform .25s,color .2s;display:inline-block}
+.sv:hover{padding-left:20px;background:var(--surface)}
+.sv:hover .sv-meta i{transform:translateX(4px);color:var(--accent-1)}
+.sv:hover .sv-n{color:var(--accent-1)}
 .sv::before,.opt::before,.st::before{
   content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
   opacity:0;transition:opacity .25s ease;
@@ -323,11 +343,10 @@ dialog p{margin:0;color:var(--mut);font-size:.95rem}
   .sv:hover::before,.opt:hover::before,.st:hover::before{opacity:1}
 }
 .sv > *,.opt > *,.st > *{position:relative;z-index:1}
-.sv:hover{border-color:var(--accent-1);transform:translateY(-2px)}
-.sv svg{width:30px;height:30px;stroke:var(--accent-1);fill:none;stroke-width:1.75;transition:stroke .25s}
-.sv:nth-child(even) svg{stroke:var(--accent-2)}
-.sv h3{font-size:1.22rem;margin:16px 0 8px}
-.sv p{margin:0;color:var(--mut);font-size:.94rem;line-height:1.55}
+.sv h3{font-size:clamp(1.2rem,2.4vw,1.6rem);margin:0;grid-column:2}
+.sv p{margin:0;color:var(--mut);font-size:.95rem;line-height:1.55;grid-column:2;max-width:58ch}
+.sv .sv-n{grid-row:1 / span 2;align-self:start;padding-top:.45em}
+.sv .sv-meta{grid-column:3;grid-row:1 / span 2;align-self:center}
 
 /* ---------- PROCESS SECTION (Scroll-Drawn Timeline) ---------- */
 .prog{height:4px;background:var(--ln);margin-top:34px;border-radius:999px;overflow:hidden}
@@ -433,9 +452,17 @@ form input:focus,form select:focus,form textarea:focus{outline:2px solid var(--a
 .row .btn{padding:7px 14px;font-size:.84rem}
 
 /* ---------- FOOTER, TOAST & CUSTOM CURSOR ---------- */
-footer{border-top:1px solid var(--ln);padding:32px 0;color:var(--mut);font-size:.9rem}
-footer .w{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
-footer nav{margin:0;gap:16px}
+footer{border-top:1px solid var(--ln);padding:56px 0 28px;color:var(--mut);font-size:.9rem}
+.ft{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;align-items:start}
+.ft h4{font:700 .74rem var(--b);letter-spacing:.11em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+.ft nav{flex-direction:column;gap:8px;align-items:flex-start;font-size:.92rem}
+.ft-brand .logo{display:inline-block;color:var(--ink)}
+.ft-brand p{max-width:36ch;margin:12px 0 14px;line-height:1.55}
+.ft-brand address{font-style:normal;display:grid;gap:4px}
+.ft-brand address a{text-decoration:none;color:var(--ink)}
+.ft-brand address a:hover{color:var(--accent-1)}
+.ft-bottom{margin-top:44px;padding-top:20px;border-top:1px solid var(--ln);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:.84rem}
+@media(max-width:860px){.ft{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
 
 #toast{
   position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));
@@ -542,7 +569,9 @@ footer nav{margin:0;gap:16px}
 
 /* ---------- RESPONSIVE BREAKPOINTS ---------- */
 @media(max-width:960px){
-  .s-grid{grid-template-columns:repeat(2,1fr)}
+  .sv{grid-template-columns:52px 1fr}
+  .sv .sv-meta{grid-column:2;grid-row:3;text-align:left;margin-top:6px;white-space:normal}
+  .sv .sv-n{grid-row:1 / span 3}
 }
 @media(max-width:860px){
   header nav{
@@ -573,6 +602,43 @@ footer nav{margin:0;gap:16px}
   .cb-tip{display:none}
   #chatBox{right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:calc(100vw - 24px)}
 }
+/* ---------- ADDITIONS: founders, scroll reveal, focus, sticky mobile CTA ---------- */
+.mbar{display:none}
+.opt:focus-within{outline:2px solid var(--accent-1);outline-offset:2px}
+.fo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:36px}
+.fo{border:1px solid var(--ln);border-radius:16px;padding:24px;background:var(--card);display:flex;gap:16px;align-items:flex-start}
+.fo-av{width:56px;height:56px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font:800 1.2rem var(--d);color:#fff;background:linear-gradient(135deg,var(--accent-1),var(--accent-2))}
+.fo h3{font-size:1.25rem}
+.fo small{display:block;color:var(--accent-1);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.74rem;margin:4px 0 8px}
+.fo p{margin:0 0 10px;color:var(--mut);font-size:.94rem}
+.fo a{font-weight:600;font-size:.88rem;color:var(--accent-1)}
+@media(max-width:700px){.fo-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+  .rv.in{opacity:1;transform:none}
+}
+@media(max-width:860px){
+  body{padding-bottom:72px}
+  .mbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:850;display:flex;gap:10px;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
+    background:color-mix(in srgb,var(--bg) 92%,transparent);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-top:1px solid var(--ln);
+  }
+  .mbar .btn{flex:1}
+  /* chat mascot sits INSIDE the bottom bar so it never covers page content */
+  .mbar{padding-right:76px}
+  .cb-wrap{right:14px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  .cb-btn{width:46px;height:46px}
+  .cb-btn svg{width:38px;height:38px}
+  #chatBox{bottom:calc(80px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 100px)}
+  #toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  /* bigger tap targets */
+  .ft nav a{padding:9px 0}
+  .tabs button{padding:11px 16px}
+  .btn.s,.row .btn,.card-actions .btn{padding-top:11px;padding-bottom:11px}
+}
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important;animation:none!important}
   .card-inner::after,.sv::before,.opt::before,.st::before{display:none!important}
@@ -590,6 +656,7 @@ footer nav{margin:0;gap:16px}
     <nav id="nav" aria-label="Main">
       <a href="#work" data-scramble>Work</a>
       <a href="#services" data-scramble>Services</a>
+      <a href="#founders" id="navFounders" data-scramble hidden>Founders</a>
       <a href="#process" data-scramble>Process</a>
       <a href="#estimator" data-scramble>Estimator</a>
       <a href="#faq" data-scramble>FAQ</a>
@@ -623,7 +690,7 @@ footer nav{margin:0;gap:16px}
         <span class="l-sep" aria-hidden="true">·</span>
         <em class="l-des">Design</em>
       </div>
-      <p class="sub">Websites, WhatsApp automation and payments for Indian businesses. Live in 7–10 days.</p>
+      <p class="sub">Websites, WhatsApp automation and payments for Indian businesses. Live in <span style="white-space:nowrap">7–10 days</span>.</p>
       <div class="cta">
         <a class="btn mag" href="#work">See what we’re building</a>
         <a class="btn g mag" href="#estimator">Get an instant estimate</a>
@@ -655,6 +722,16 @@ footer nav{margin:0;gap:16px}
       <h2>Built for how your customers actually browse</h2>
       <p class="lead">Most of your visitors are on a phone and most of your leads arrive on WhatsApp. We build around that.</p>
       <div class="s-grid" id="sg"></div>
+    </div>
+  </section>
+
+  <!-- Founders Section (hidden until FOUNDERS names are filled in the script) -->
+  <section id="founders" hidden>
+    <div class="w">
+      <div class="eyebrow" data-scramble>The Duo</div>
+      <h2>You talk to the people who build it</h2>
+      <p class="lead">No account managers. The engineer and the designer handle your project directly.</p>
+      <div class="fo-grid" id="fg"></div>
     </div>
   </section>
 
@@ -711,7 +788,7 @@ footer nav{margin:0;gap:16px}
     <div class="w ct">
       <div>
         <div class="eyebrow" data-scramble>Start A Build</div>
-        <h2>Book your free 15-minute consultation.</h2>
+        <h2>Book your free <span style="white-space:nowrap">15-minute</span> consultation.</h2>
         <p class="lead">A free website demo or audit directly with the founding duo in Mumbai.</p>
         <div class="qk" id="qk"></div>
       </div>
@@ -725,7 +802,7 @@ footer nav{margin:0;gap:16px}
           </div>
           <label>Full Name<input id="n" autocomplete="name" maxlength="100" placeholder="e.g. Viraj Mishra" required><span class="er" id="en"></span></label>
           <label>Email<input id="e" type="email" autocomplete="email" maxlength="150" placeholder="you@company.com" required><span class="er" id="ee"></span></label>
-          <label>Phone / WhatsApp<input id="p" type="tel" autocomplete="tel" placeholder="+91 98765 43210"></label>
+          <label>Phone / WhatsApp<input id="p" type="tel" autocomplete="tel" maxlength="20" placeholder="+91 98765 43210"><span class="er" id="ep"></span></label>
           <label>Project Type
             <select id="t">
               <option value="Starter Website">Starter Website</option>
@@ -738,6 +815,7 @@ footer nav{margin:0;gap:16px}
           <input id="estInput" type="hidden" value="">
           <label>Project Details<textarea id="m" rows="4" maxlength="2000" placeholder="Tell us about your business, goals, or features you need..." required></textarea><span class="er" id="em"></span></label>
           <button class="btn mag" id="subBtn" type="submit" style="justify-self:start">Send inquiry</button>
+          <p class="fine" style="margin:0">By sending, you agree that we use these details only to reply to your inquiry. We never sell them. See our <a href="privacy.html" style="text-decoration:underline">Privacy Policy</a> and <a href="terms.html" style="text-decoration:underline">Terms</a>.</p>
         </form>
         <div class="ok" id="ok" role="status">
           <h3 style="font-size:1.45rem;margin-bottom:6px">Inquiry received!</h3>
@@ -750,20 +828,49 @@ footer nav{margin:0;gap:16px}
 
 <!-- Footer -->
 <footer>
-  <div class="w">
-    <a class="logo" href="#top" style="margin-right:0">Duo<b>Domain</b></a>
-    <nav aria-label="Footer">
+  <div class="w ft">
+    <div class="ft-brand">
+      <a class="logo" href="#top" style="margin-right:0">Duo<b>Domain</b></a>
+      <p>An engineer and a designer building fast websites, WhatsApp automation and payment flows for Indian businesses.</p>
+      <address>
+        <a href="mailto:duodomainweb@gmail.com">duodomainweb@gmail.com</a>
+        <a href="https://wa.me/918369395590" target="_blank" rel="noopener">+91 83693 95590 (WhatsApp)</a>
+        <span>Mumbai, India</span>
+      </address>
+    </div>
+    <nav aria-label="Explore">
+      <h4>Explore</h4>
       <a href="#work">Work</a>
       <a href="#services">Services</a>
       <a href="#process">Process</a>
-      <a href="#estimator">Estimator</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <span>Mumbai, India | Serving Pan-India</span>
-    <span><a href="https://wa.me/918369395590" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:duodomainweb@gmail.com">Email</a></span>
-    <span>© <span id="yr"></span> DuoDomain</span>
+    <nav aria-label="Pricing">
+      <h4>Pricing</h4>
+      <a href="#estimator">Starter website</a>
+      <a href="#estimator">Business website</a>
+      <a href="#estimator">Online store</a>
+      <a href="#estimator">Add-ons</a>
+    </nav>
+    <nav aria-label="Get in touch">
+      <h4>Talk to us</h4>
+      <a href="#contact">Free 15-min consultation</a>
+      <a href="https://wa.me/918369395590" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="tel:+919167731663">Call</a>
+      <a href="mailto:duodomainweb@gmail.com">Email</a>
+    </nav>
+  </div>
+  <div class="w ft-bottom">
+    <span>© <span id="yr"></span> DuoDomain. All rights reserved.</span>
+    <span><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · Mumbai, India · Serving Pan-India</span>
   </div>
 </footer>
+
+<!-- Sticky mobile CTA bar -->
+<div class="mbar">
+  <a class="btn" href="https://wa.me/918369395590?text=Hi%20DuoDomain%2C%20I%27d%20like%20a%20website%20quote" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn g" href="tel:+919167731663">Call</a>
+</div>
 
 <!-- Animated Developer Mascot Chatbot -->
 <div class="cb-wrap">
@@ -817,7 +924,8 @@ const SUPABASE_KEY = 'sb_publishable_sRNz8diA13dMn3poJwyyOQ_N-y5F5JG';
 const CONTACT = {
   wa: '918369395590',
   wa2: '+91 91677 31663',
-  mail: 'duodomainweb@gmail.com'
+  mail: 'duodomainweb@gmail.com',
+  cal: '' // paste your Cal.com / Calendly link here, e.g. 'https://cal.com/yourname/15min' (button + chatbot action appear automatically)
 };
 
 // ---------- CHATBOT CONFIG (18+ English & Hinglish Rules) ----------
@@ -1180,20 +1288,45 @@ renderWork();
 
 // ---------- SERVICES SECTION (Clean Minimal 6-Card Grid) ----------
 const SERVICES = [
-  ['Business & Portfolio Websites', 'Builds instant trust and turns mobile visitors into qualified inquiries.', '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/>'],
-  ['E-Commerce & Online Stores', 'Clean product catalogs with instant UPI or card checkout built for mobile.', '<path d="M5 7h14l-1.5 9h-11zM9 7a3 3 0 0 1 6 0"/>'],
-  ['Custom API Integrations', 'Connect WhatsApp Business, CRMs, and payment gateways to cut manual admin.', '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/>'],
-  ['Website Redesign & Speed Boost', 'Overhaul slow, outdated websites to load smoothly in under 2 seconds.', '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'],
-  ['AI Assistants & Chatbots', '24/7 support on web and WhatsApp for FAQs, bookings, and after-hours leads.', '<path d="M4 5h16v11H9l-5 4z"/>'],
-  ['SEO & Performance Analytics', 'Search Console, Analytics, on-page SEO, and Google Business Profile setup.', '<circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/>']
+  ['Websites for local businesses', 'A landing page or a multi-page site, tested on a real phone before we call it done.', 'From ₹8,000 · 5–7 days'],
+  ['Online stores', 'Product catalogue, UPI and card checkout, and a WhatsApp ping for every order.', 'From ₹20,000 · 10–14 days'],
+  ['WhatsApp & payment wiring', 'Lead alerts, auto-replies, Razorpay and UPI connected to the site you already have.', 'Add-on from ₹3,000'],
+  ['Redesign & speed', 'A slow or dated site rebuilt to load in under 2 seconds on mobile data.', 'Quoted after a free audit'],
+  ['Chatbots', 'A bot like the one on this page, trained on your FAQs, prices and booking flow.', 'Add-on from ₹4,000'],
+  ['SEO & analytics', 'Search Console, Analytics and Google Business Profile set up so local customers can find you.', 'Add-on ₹2,500']
 ];
-$('#sg').innerHTML = SERVICES.map(s => `
-  <article class="sv">
-    <svg viewBox="0 0 24 24">${s[2]}</svg>
+$('#sg').innerHTML = SERVICES.map((s, i) => `
+  <a class="sv" href="#estimator">
+    <span class="sv-n">0${i + 1}</span>
     <h3>${s[0]}</h3>
     <p>${s[1]}</p>
-  </article>
+    <span class="sv-meta">${s[2]}<i aria-hidden="true">→</i></span>
+  </a>
 `).join('');
+
+// ---------- FOUNDERS (fill names to show the section + nav link) ----------
+const FOUNDERS = [
+  { name: '', role: 'Engineering', bio: 'Builds the frontend, integrations and automation.', link: '', linkLabel: 'LinkedIn' },
+  { name: '', role: 'Design', bio: 'Designs layouts, brand and the conversion flow.', link: '', linkLabel: 'LinkedIn' }
+];
+(() => {
+  const list = FOUNDERS.filter(f => f.name && f.name.trim());
+  if (!list.length) return;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  $('#fg').innerHTML = list.map(f => `
+    <article class="fo">
+      <div class="fo-av" aria-hidden="true">${esc(f.name.trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase())}</div>
+      <div>
+        <h3>${esc(f.name)}</h3>
+        <small>${esc(f.role)}</small>
+        <p>${esc(f.bio)}</p>
+        ${/^https:\/\//.test(f.link || '') ? `<a href="${esc(f.link)}" target="_blank" rel="noopener">${esc(f.linkLabel || 'Profile')} ↗</a>` : ''}
+      </div>
+    </article>
+  `).join('');
+  $('#founders').hidden = false;
+  $('#navFounders').hidden = false;
+})();
 
 // ---------- PROCESS SECTION (Scroll-Drawn Timeline) ----------
 const PROCESS = [
@@ -1249,7 +1382,7 @@ selectStep(0);
 const PACKAGES = {
   starter:  { n: 'Starter Website',  s: '₹8,000 · Landing or portfolio',       cost: 8000,  d: [5, 7],   formVal: 'Starter Website' },
   business: { n: 'Business Website', s: '₹15,000 · Multi-page + WhatsApp',     cost: 15000, d: [7, 10],  formVal: 'Business Website' },
-  ecom:     { n: 'E-Commerce Store', s: '₹20,000 · Full catalog + checkout',   cost: 20000, d: [10, 14], formVal: 'E-Commerce Store' }
+  ecom:     { n: 'E-Commerce Store', s: '₹20,000+ · Full catalog + checkout',   cost: 20000, d: [10, 14], formVal: 'E-Commerce Store' }
 };
 const ADDONS = {
   wa:  { n: 'WhatsApp Automation',      s: '+₹3,000 · Automated lead/order pings', cost: 3000, d: 1 },
@@ -1419,6 +1552,7 @@ $('#qk').innerHTML = `
   <div class="row"><span>WhatsApp · +91 83693 95590</span><a class="btn s" href="https://wa.me/${CONTACT.wa}" target="_blank" rel="noopener">Chat ↗</a></div>
   <div class="row"><span>Phone · ${CONTACT.wa2}</span><button class="btn g s" type="button" id="cpPh">Copy</button></div>
   <div class="row"><span>Email · ${CONTACT.mail}</span><a class="btn g s" href="mailto:${CONTACT.mail}">Email</a></div>
+  ${CONTACT.cal ? `<div class="row"><span>Book a 15-min slot</span><a class="btn s" href="${CONTACT.cal}" target="_blank" rel="noopener">Pick a time ↗</a></div>` : ''}
 `;
 $('#cpPh').addEventListener('click', () => {
   const ta = document.createElement('textarea');
@@ -1503,6 +1637,9 @@ $('#f').addEventListener('submit', async ev => {
   let valid = true;
   if (!name) { $('#en').textContent = 'Please enter your name.'; valid = false; }
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('#ee').textContent = 'Please enter a valid email.'; valid = false; }
+  $('#ep').textContent = '';
+  const phoneDigits = phone.replace(/\D/g, '');
+  if (phone && (phoneDigits.length < 10 || phoneDigits.length > 13)) { $('#ep').textContent = 'Please enter a valid phone number (or leave it blank).'; valid = false; }
   if (!message) { $('#em').textContent = 'Please tell us briefly about your project.'; valid = false; }
   if (!valid) return;
 
@@ -1547,6 +1684,42 @@ $('#f').addEventListener('submit', async ev => {
     $('#em').innerHTML = `Could not submit right now. <a href="https://wa.me/${CONTACT.wa}?text=${waText}" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--accent-1)">Send on WhatsApp ↗</a> or <a href="mailto:${CONTACT.mail}" style="text-decoration:underline;color:var(--accent-1)">Email us</a>.`;
   }
 });
+
+// ---------- CONTACT FORM: WORK EVEN WHEN BROWSER BLOCKS NATIVE SUBMIT (sandboxed previews) ----------
+$('#subBtn').addEventListener('click', e => {
+  e.preventDefault();
+  $('#f').dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+});
+
+// ---------- BOOKING LINK IN CHATBOT + ESC CLOSES MOBILE MENU ----------
+if (CONTACT.cal) {
+  const bookRule = BOT_CONFIG.rules.find(r => r.keys.includes('book free call'));
+  if (bookRule) bookRule.action = { label: 'Pick a time slot ↗', href: CONTACT.cal, external: true };
+}
+const closeMenu = () => {
+  $('#nav').classList.remove('open');
+  $('#bg').setAttribute('aria-expanded', 'false');
+};
+addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+// tap outside the open mobile menu closes it
+document.addEventListener('click', e => {
+  if ($('#nav').classList.contains('open') && !e.target.closest('#nav') && !e.target.closest('#bg')) closeMenu();
+});
+// no stale nav highlight while the hero is on screen
+addEventListener('scroll', () => {
+  if (scrollY < 240) $$('#nav a').forEach(a => a.classList.remove('on'));
+}, { passive: true });
+
+// ---------- SCROLL REVEAL (fade-up) ----------
+if (!reduce && 'IntersectionObserver' in window) {
+  const rvIo = new IntersectionObserver(entries => entries.forEach(x => {
+    if (x.isIntersecting) { x.target.classList.add('in'); rvIo.unobserve(x.target); }
+  }), { threshold: 0.05, rootMargin: '0px 0px -6% 0px' });
+  $$('section .eyebrow, section h2, section .lead, .s-grid, .fo-grid, .tl, .est, .faq, #f, .qk').forEach(el => {
+    el.classList.add('rv');
+    rvIo.observe(el);
+  });
+}
 
 // ---------- NAV SCROLL HIGHLIGHT ----------
 const io = new IntersectionObserver(en => en.forEach(x => {
@@ -1795,6 +1968,9 @@ if (!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches) {
   chatToggle.addEventListener('click', () => setOpen(!chatBox.classList.contains('open')));
   chatClose.addEventListener('click', () => setOpen(false));
   chatForm.addEventListener('submit', e => { e.preventDefault(); handleQuery(chatInput.value); });
+  // Sandboxed previews (no allow-forms) never fire "submit", so also listen on the send button's click.
+  // Pressing Enter in the input triggers this click too, and preventDefault stops a double submit.
+  $('.cb-send').addEventListener('click', e => { e.preventDefault(); handleQuery(chatInput.value); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && chatBox.classList.contains('open')) setOpen(false); });
 })();
 </script>
